@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="vi">
 <head>
 <meta charset="utf-8">
@@ -37,64 +37,64 @@ header{position:sticky;top:0;z-index:5;margin:0 -14px;padding:12px 16px;backgrou
 </head>
 <body>
 <div class="app">
-<header><div class="brand">â¦ AI <span>DANCE</span> STUDIO</div><div class="statuspill">WEB Â· MOBILE FIRST</div></header>
+<header><div class="brand">✦ AI <span>DANCE</span> STUDIO</div><div class="statuspill">WEB · MOBILE FIRST</div></header>
 <main>
-<section class="hero"><div class="eyebrow">CREATE Â· MOVE Â· STYLE</div><h1>Biáº¿n video máº«u thÃ nh<br><span style="color:var(--a)">Äiá»u nháº£y cá»§a riÃªng báº¡n.</span></h1><p>DÃ¹ng ngay trÃªn Äiá»n thoáº¡i. Chá»n áº£nh nhÃ¢n váº­t, video nháº£y vÃ  trang phá»¥c má»i.</p></section>
-<div class="tabs"><button class="tab active" data-view="create">â¦ Táº¡o video</button><button class="tab" data-view="chat">â§ Chat trá»£ lÃ½ AI</button></div>
+<section class="hero"><div class="eyebrow">CREATE · MOVE · STYLE</div><h1>Biến video mẫu thành<br><span style="color:var(--a)">điệu nhảy của riêng bạn.</span></h1><p>Dùng ngay trên điện thoại. Chọn ảnh nhân vật, video nhảy và trang phục mới.</p></section>
+<div class="tabs"><button class="tab active" data-view="create">✦ Tạo video</button><button class="tab" data-view="chat">✧ Chat trợ lý AI</button></div>
 <section id="createView">
-<div class="panel"><h2>1. NguyÃªn liá»u Äáº§u vÃ o</h2><p class="sub">Chá»n tá»p tá»« thÆ° viá»n áº¢nh hoáº·c Tá»p trÃªn Äiá»n thoáº¡i.</p>
+<div class="panel"><h2>1. Nguyên liệu đầu vào</h2><p class="sub">Chọn tệp từ thư viện Ảnh hoặc Tệp trên điện thoại.</p>
 <div class="uploads">
-<label class="upload"><input id="person" type="file" accept="image/*"><span class="symbol">ð¤</span><span><strong>áº¢nh nhÃ¢n váº­t</strong><small>áº¢nh toÃ n thÃ¢n, rÃµ máº·t</small><span class="file" id="personName">ChÆ°a chá»n tá»p</span></span><img class="thumb" id="personPrev"></label>
-<label class="upload"><input id="dance" type="file" accept="video/*"><span class="symbol">ð¬</span><span><strong>Video nháº£y máº«u</strong><small>MP4 / MOV, má»t ngÆ°á»i</small><span class="file" id="danceName">ChÆ°a chá»n tá»p</span></span><video class="thumb" id="dancePrev" muted playsinline></video></label>
-<label class="upload"><input id="outfit" type="file" accept="image/*"><span class="symbol">ð</span><span><strong>Trang phá»¥c má»i</strong><small>áº¢nh quáº§n Ã¡o rÃµ rÃ ng</small><span class="file" id="outfitName">ChÆ°a chá»n tá»p</span><img class="thumb" id="outfitPrev"></label>
+<label class="upload"><input id="person" type="file" accept="image/*"><span class="symbol">👤</span><span><strong>Ảnh nhân vật</strong><small>Ảnh toàn thân, rõ mặt</small><span class="file" id="personName">Chưa chọn tệp</span></span><img class="thumb" id="personPrev"></label>
+<label class="upload"><input id="dance" type="file" accept="video/*"><span class="symbol">🎬</span><span><strong>Video nhảy mẫu</strong><small>MP4 / MOV, một người</small><span class="file" id="danceName">Chưa chọn tệp</span></span><video class="thumb" id="dancePrev" muted playsinline></video></label>
+<label class="upload"><input id="outfit" type="file" accept="image/*"><span class="symbol">👗</span><span><strong>Trang phục mới</strong><small>Ảnh quần áo rõ ràng</small><span class="file" id="outfitName">Chưa chọn tệp</span><img class="thumb" id="outfitPrev"></label>
 </div>
-<div class="field"><label>2. Bá»i cáº£nh video</label><p class="sub">Chá»n khÃ´ng gian vÃ  Ã¡nh sÃ¡ng cho video má»i. Máº·c Äá»nh giá»¯ nguyÃªn bá»i cáº£nh cá»§a video máº«u.</p>
+<div class="field"><label>2. Bối cảnh video</label><p class="sub">Chọn không gian và ánh sáng cho video mới. Mặc định giữ nguyên bối cảnh của video mẫu.</p>
 <div class="scene-grid" id="sceneGrid">
-<label class="scene-option"><input type="radio" name="scene" value="original" checked><span class="scene-emoji">ð¬</span><strong>Bá»i cáº£nh gá»c</strong><small>Giá»¯ khung cáº£nh vÃ  bá» cá»¥c nhÆ° video máº«u</small></label>
-<label class="scene-option"><input type="radio" name="scene" value="soft-sun"><span class="scene-emoji">âï¸</span><strong>Ãnh náº¯ng nháº¹</strong><small>Náº¯ng tá»± nhiÃªn dá»u, tÃ´ng mÃ u áº¥m</small></label>
-<label class="scene-option"><input type="radio" name="scene" value="studio"><span class="scene-emoji">ð¡</span><strong>Studio hiá»n Äáº¡i</strong><small>PhÃ´ng ná»n gá»n, Ã¡nh sÃ¡ng Äá»u vÃ  Äáº¹p</small></label>
-<label class="scene-option"><input type="radio" name="scene" value="park"><span class="scene-emoji">ð¿</span><strong>CÃ´ng viÃªn xanh</strong><small>CÃ¢y xanh, Ã¡nh sÃ¡ng ngoÃ i trá»i tá»± nhiÃªn</small></label>
-<label class="scene-option"><input type="radio" name="scene" value="street"><span class="scene-emoji">ðï¸</span><strong>Phá» hiá»n Äáº¡i</strong><small>ÄÆ°á»ng phá», kiáº¿n trÃºc ÄÃ´ thá» chÃ¢n thá»±c</small></label>
-<label class="scene-option"><input type="radio" name="scene" value="sunset"><span class="scene-emoji">ð</span><strong>HoÃ ng hÃ´n</strong><small>Ãnh vÃ ng cuá»i ngÃ y, phong cÃ¡ch Äiá»n áº£nh</small></label>
-<label class="scene-option"><input type="radio" name="scene" value="room"><span class="scene-emoji">ðï¸</span><strong>PhÃ²ng áº¥m cÃºng</strong><small>KhÃ´ng gian Äá»i thÆ°á»ng, Ã¡nh sÃ¡ng má»m</small></label>
-<label class="scene-option"><input type="radio" name="scene" value="night"><span class="scene-emoji">ð</span><strong>ÄÃ¨n ÄÃªm TikTok</strong><small>Ãnh ÄÃ¨n mÃ u nháº¹, khÃ´ng quÃ¡ rá»±c</small></label>
-<label class="scene-option"><input type="radio" name="scene" value="custom"><span class="scene-emoji">ð¼ï¸</span><strong>áº¢nh bá»i cáº£nh riÃªng</strong><small>Táº£i áº£nh ná»n Äá» lÃ m tham chiáº¿u</small></label>
+<label class="scene-option"><input type="radio" name="scene" value="original" checked><span class="scene-emoji">🎬</span><strong>Bối cảnh gốc</strong><small>Giữ khung cảnh và bố cục như video mẫu</small></label>
+<label class="scene-option"><input type="radio" name="scene" value="soft-sun"><span class="scene-emoji">☀️</span><strong>Ánh nắng nhẹ</strong><small>Nắng tự nhiên dịu, tông màu ấm</small></label>
+<label class="scene-option"><input type="radio" name="scene" value="studio"><span class="scene-emoji">💡</span><strong>Studio hiện đại</strong><small>Phông nền gọn, ánh sáng đều và đẹp</small></label>
+<label class="scene-option"><input type="radio" name="scene" value="park"><span class="scene-emoji">🌿</span><strong>Công viên xanh</strong><small>Cây xanh, ánh sáng ngoài trời tự nhiên</small></label>
+<label class="scene-option"><input type="radio" name="scene" value="street"><span class="scene-emoji">🏙️</span><strong>Phố hiện đại</strong><small>Đường phố, kiến trúc đô thị chân thực</small></label>
+<label class="scene-option"><input type="radio" name="scene" value="sunset"><span class="scene-emoji">🌇</span><strong>Hoàng hôn</strong><small>Ánh vàng cuối ngày, phong cách điện ảnh</small></label>
+<label class="scene-option"><input type="radio" name="scene" value="room"><span class="scene-emoji">🛋️</span><strong>Phòng ấm cúng</strong><small>Không gian đời thường, ánh sáng mềm</small></label>
+<label class="scene-option"><input type="radio" name="scene" value="night"><span class="scene-emoji">🌃</span><strong>Đèn đêm TikTok</strong><small>Ánh đèn màu nhẹ, không quá rực</small></label>
+<label class="scene-option"><input type="radio" name="scene" value="custom"><span class="scene-emoji">🖼️</span><strong>Ảnh bối cảnh riêng</strong><small>Tải ảnh nền để làm tham chiếu</small></label>
 </div>
-<div class="scene-upload" id="sceneUpload" hidden><div style="flex:1;min-width:0"><strong style="display:block;font-size:12px">áº¢nh bá»i cáº£nh tham chiáº¿u</strong><small class="smallmuted">Chá»n áº£nh phong cáº£nh hoáº·c khÃ´ng gian, khÃ´ng cáº§n cÃ³ ngÆ°á»i</small><input id="sceneImage" type="file" accept="image/*"></div><img class="scene-preview" id="scenePreview" alt="Xem trÆ°á»c bá»i cáº£nh"></div>
-<p class="scene-hint" id="sceneHint">Äang chá»n: Bá»i cáº£nh gá»c Â· Æ°u tiÃªn giá»¯ nguyÃªn ná»n tá»« video máº«u.</p></div>
-<div class="field"><label>3. Thiáº¿t láº­p video</label><div class="selectrow"><select id="duration"><option value="5">5 giÃ¢y</option><option value="8" selected>8 giÃ¢y</option><option value="10">10 giÃ¢y</option><option value="15">15 giÃ¢y</option></select><select id="quality"><option>480p</option><option selected>720p</option><option>1080p</option></select></div></div>
-<div class="field"><label>4. TÃ¹y chá»n</label><div class="checks"><label class="check"><input type="checkbox" checked> Giá»¯ khuÃ´n máº·t</label><label class="check"><input type="checkbox" checked> BÃ¡m Äiá»u nháº£y</label><label class="check"><input type="checkbox"> Giá»¯ ná»n máº«u</label><label class="check"><input type="checkbox" checked> Khung dá»c 9:16</label></div></div>
-<button class="primary" id="prepare">â¦ Kiá»m tra dá»¯ liá»u</button>
-<div class="note">Táº£i tá»p vÃ  xem trÆ°á»c ÄÆ°á»£c. Chat GPT/Gemini ÄÆ°á»£c káº¿t ná»i qua mÃ¡y chá»§ báº£o máº­t. TÃ­nh nÄng sinh video tá»« áº£nh + video váº«n cáº§n má»t dá»ch vá»¥ sinh video chuyÃªn dá»¥ng; chat AI khÃ´ng tá»± táº¡o MP4.</div>
+<div class="scene-upload" id="sceneUpload" hidden><div style="flex:1;min-width:0"><strong style="display:block;font-size:12px">Ảnh bối cảnh tham chiếu</strong><small class="smallmuted">Chọn ảnh phong cảnh hoặc không gian, không cần có người</small><input id="sceneImage" type="file" accept="image/*"></div><img class="scene-preview" id="scenePreview" alt="Xem trước bối cảnh"></div>
+<p class="scene-hint" id="sceneHint">Đang chọn: Bối cảnh gốc · ưu tiên giữ nguyên nền từ video mẫu.</p></div>
+<div class="field"><label>3. Thiết lập video</label><div class="selectrow"><select id="duration"><option value="5">5 giây</option><option value="8" selected>8 giây</option><option value="10">10 giây</option><option value="15">15 giây</option></select><select id="quality"><option>480p</option><option selected>720p</option><option>1080p</option></select></div></div>
+<div class="field"><label>4. Tùy chọn</label><div class="checks"><label class="check"><input type="checkbox" checked> Giữ khuôn mặt</label><label class="check"><input type="checkbox" checked> Bám điệu nhảy</label><label class="check"><input type="checkbox"> Giữ nền mẫu</label><label class="check"><input type="checkbox" checked> Khung dọc 9:16</label></div></div>
+<button class="primary" id="prepare">✦ Kiểm tra dữ liệu</button>
+<div class="note">Tải tệp và xem trước được. Chat GPT/Gemini được kết nối qua máy chủ bảo mật. Tính năng sinh video từ ảnh + video vẫn cần một dịch vụ sinh video chuyên dụng; chat AI không tự tạo MP4.</div>
 </div>
-<div class="panel"><h2>Káº¿t quáº£ video</h2><p class="sub">Video MP4 sáº½ hiá»n thá» á» ÄÃ¢y sau khi káº¿t ná»i mÃ¡y chá»§ AI.</p><div class="result" id="result">ðï¸<br>ChÆ°a cÃ³ video káº¿t quáº£</div><div class="progress" id="progress"><i id="fill"></i></div><p class="smallmuted" id="status">Sáºµn sÃ ng nháº­n tá»p.</p></div>
+<div class="panel"><h2>Kết quả video</h2><p class="sub">Video MP4 sẽ hiển thị ở đây sau khi kết nối máy chủ AI.</p><div class="result" id="result">🎞️<br>Chưa có video kết quả</div><div class="progress" id="progress"><i id="fill"></i></div><p class="smallmuted" id="status">Sẵn sàng nhận tệp.</p></div>
 </section>
 <section id="chatView">
-<div class="panel"><div class="chatintro"><div class="boticon">â§</div><div><h2>Trá»£ lÃ½ AI Dance</h2><div class="smallmuted">Ghi nháº­n lá»i Â· Äá» xuáº¥t tÃ­nh nÄng Â· há» trá»£ sá»­ dá»¥ng</div></div></div>
-<div class="note">Trá»£ lÃ½ AI ÄÃ£ ÄÆ°á»£c thiáº¿t káº¿ Äá» káº¿t ná»i GPT hoáº·c Gemini qua mÃ¡y chá»§ báº£o máº­t. API key chá» ÄÆ°á»£c Äá»c á» Netlify Functions, khÃ´ng gá»­i xuá»ng trÃ¬nh duyá»t. KhÃ´ng nháº­p máº­t kháº©u hoáº·c thÃ´ng tin riÃªng tÆ°.</div>
-<div class="field"><label for="aiProvider">Chá»n trá»£ lÃ½ AI</label><select id="aiProvider"><option value="openai">GPT (OpenAI)</option><option value="gemini">Gemini (Google)</option></select><p class="smallmuted" id="providerHint">Äang chá»n GPT Â· dÃ¹ng API key OpenAI ÄÃ£ lÆ°u trÃªn Netlify.</p></div>
-<div class="quick"><button data-q="TÃ´i gáº·p lá»i khi táº£i video máº«u. HÃ£y giÃºp tÃ´i kiá»m tra.">ð BÃ¡o lá»i táº£i video</button><button data-q="TÃ´i muá»n Äá» xuáº¥t má»t tÃ­nh nÄng má»i cho á»©ng dá»¥ng.">ð¡ Äá» xuáº¥t tÃ­nh nÄng</button><button data-q="HÃ£y hÆ°á»ng dáº«n tÃ´i chuáº©n bá» áº£nh vÃ  video Äá» cÃ³ káº¿t quáº£ tá»t.">ð HÆ°á»ng dáº«n sá»­ dá»¥ng</button></div>
-<div class="chatlog" id="chatlog"><div class="bubble bot">ChÃ o m! T lÃ  trá»£ lÃ½ cá»§a AI Dance Studio (báº£n thá»­ nghiá»m). M cÃ³ thá» ghi láº¡i lá»i Äang gáº·p hoáº·c mÃ´ táº£ tÃ­nh nÄng muá»n bá» sung. Khi káº¿t ná»i AI backend, trá»£ lÃ½ sáº½ phÃ¢n tÃ­ch vÃ  há» trá»£ xá»­ lÃ½ trá»±c tiáº¿p hÆ¡n.</div></div>
-<div class="chatinput"><textarea id="message" rows="1" placeholder="MÃ´ táº£ lá»i hoáº·c tÃ­nh nÄng muá»n thÃªm..."></textarea><button class="send" id="send">â¤</button></div>
-<div class="field"><button class="primary" id="copyReport" style="margin-top:0;background:linear-gradient(100deg,#b1a4ff,#61e5c7)">Sao chÃ©p ná»i dung trao Äá»i Äá» gá»­i há» trá»£</button></div>
+<div class="panel"><div class="chatintro"><div class="boticon">✧</div><div><h2>Trợ lý AI Dance</h2><div class="smallmuted">Ghi nhận lỗi · đề xuất tính năng · hỗ trợ sử dụng</div></div></div>
+<div class="note">Trợ lý AI đã được thiết kế để kết nối GPT hoặc Gemini qua máy chủ bảo mật. API key chỉ được đọc ở Netlify Functions, không gửi xuống trình duyệt. Không nhập mật khẩu hoặc thông tin riêng tư.</div>
+<div class="field"><label for="aiProvider">Chọn trợ lý AI</label><select id="aiProvider"><option value="openai">GPT (OpenAI)</option><option value="gemini">Gemini (Google)</option></select><p class="smallmuted" id="providerHint">Đang chọn GPT · dùng API key OpenAI đã lưu trên Netlify.</p></div>
+<div class="quick"><button data-q="Tôi gặp lỗi khi tải video mẫu. Hãy giúp tôi kiểm tra.">🐞 Báo lỗi tải video</button><button data-q="Tôi muốn đề xuất một tính năng mới cho ứng dụng.">💡 Đề xuất tính năng</button><button data-q="Hãy hướng dẫn tôi chuẩn bị ảnh và video để có kết quả tốt.">📖 Hướng dẫn sử dụng</button></div>
+<div class="chatlog" id="chatlog"><div class="bubble bot">Chào m! T là trợ lý của AI Dance Studio (bản thử nghiệm). M có thể ghi lại lỗi đang gặp hoặc mô tả tính năng muốn bổ sung. Khi kết nối AI backend, trợ lý sẽ phân tích và hỗ trợ xử lý trực tiếp hơn.</div></div>
+<div class="chatinput"><textarea id="message" rows="1" placeholder="Mô tả lỗi hoặc tính năng muốn thêm..."></textarea><button class="send" id="send">➤</button></div>
+<div class="field"><button class="primary" id="copyReport" style="margin-top:0;background:linear-gradient(100deg,#b1a4ff,#61e5c7)">Sao chép nội dung trao đổi để gửi hỗ trợ</button></div>
 </div>
 </section>
-<div class="foot">AI DANCE STUDIO Â· GPT + GEMINI Â· 0.5 Â· Chá» dÃ¹ng hÃ¬nh áº£nh/video báº¡n cÃ³ quyá»n sá»­ dá»¥ng.</div>
+<div class="foot">AI DANCE STUDIO · GPT + GEMINI · 0.5 · Chỉ dùng hình ảnh/video bạn có quyền sử dụng.</div>
 </main></div>
-<nav class="bottomnav"><div class="bottominner"><button class="navbtn active" data-view="create"><b>â¦</b>Táº¡o video</button><button class="navbtn" data-view="chat"><b>â§</b>Trá»£ lÃ½ AI</button></div></nav>
+<nav class="bottomnav"><div class="bottominner"><button class="navbtn active" data-view="create"><b>✦</b>Tạo video</button><button class="navbtn" data-view="chat"><b>✧</b>Trợ lý AI</button></div></nav>
 <script>
 const views={create:document.getElementById('createView'),chat:document.getElementById('chatView')};
 function showView(v){Object.entries(views).forEach(([k,e])=>e.style.display=k===v?'block':'none');document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===v));window.scrollTo({top:0,behavior:'smooth'});}
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
 const specs=[['person','personName','personPrev','image'],['dance','danceName','dancePrev','video'],['outfit','outfitName','outfitPrev','image']];
-specs.forEach(([id,nid,pid,type])=>document.getElementById(id).addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;document.getElementById(nid).textContent=f.name+' Â· '+(f.size/1048576).toFixed(1)+' MB';const p=document.getElementById(pid);p.src=URL.createObjectURL(f);p.style.display='block';}));
-const sceneLabels={original:'Bá»i cáº£nh gá»c', 'soft-sun':'Ãnh náº¯ng nháº¹',studio:'Studio hiá»n Äáº¡i',park:'CÃ´ng viÃªn xanh',street:'Phá» hiá»n Äáº¡i',sunset:'HoÃ ng hÃ´n',room:'PhÃ²ng áº¥m cÃºng',night:'ÄÃ¨n ÄÃªm TikTok',custom:'áº¢nh bá»i cáº£nh riÃªng'};
-const sceneHintText={original:'Æ¯u tiÃªn giá»¯ nguyÃªn ná»n tá»« video máº«u.', 'soft-sun':'Ãnh sÃ¡ng ban ngÃ y dá»u, bÃ³ng Äá» tá»± nhiÃªn vÃ  tÃ´ng mÃ u áº¥m.',studio:'PhÃ´ng ná»n sáº¡ch, Ã¡nh sÃ¡ng studio cÃ¢n báº±ng, khÃ´ng lÃ m máº¥t chi tiáº¿t nhÃ¢n váº­t.',park:'KhÃ´ng gian cÃ¢y xanh ngoÃ i trá»i, Ã¡nh sÃ¡ng tá»± nhiÃªn vÃ  phá»i cáº£nh chÃ¢n thá»±c.',street:'Bá»i cáº£nh phá» hiá»n Äáº¡i, phá»i cáº£nh vÃ  chiá»u sÃ¢u tá»± nhiÃªn.',sunset:'Ãnh vÃ ng hoÃ ng hÃ´n dá»u, mÃ u sáº¯c Äiá»n áº£nh nhÆ°ng váº«n chÃ¢n thá»±c.',room:'KhÃ´ng gian trong nhÃ  áº¥m cÃºng, Ã¡nh sÃ¡ng má»m vÃ  tá»± nhiÃªn.',night:'KhÃ´ng gian ban ÄÃªm vá»i Äiá»m nháº¥n ÄÃ¨n mÃ u nháº¹, khÃ´ng lÃ m sai mÃ u da.',custom:'DÃ¹ng áº£nh báº¡n táº£i lÃªn lÃ m áº£nh tham chiáº¿u cho bá»i cáº£nh.'};
+specs.forEach(([id,nid,pid,type])=>document.getElementById(id).addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;document.getElementById(nid).textContent=f.name+' · '+(f.size/1048576).toFixed(1)+' MB';const p=document.getElementById(pid);p.src=URL.createObjectURL(f);p.style.display='block';}));
+const sceneLabels={original:'Bối cảnh gốc', 'soft-sun':'Ánh nắng nhẹ',studio:'Studio hiện đại',park:'Công viên xanh',street:'Phố hiện đại',sunset:'Hoàng hôn',room:'Phòng ấm cúng',night:'Đèn đêm TikTok',custom:'Ảnh bối cảnh riêng'};
+const sceneHintText={original:'Ưu tiên giữ nguyên nền từ video mẫu.', 'soft-sun':'Ánh sáng ban ngày dịu, bóng đổ tự nhiên và tông màu ấm.',studio:'Phông nền sạch, ánh sáng studio cân bằng, không làm mất chi tiết nhân vật.',park:'Không gian cây xanh ngoài trời, ánh sáng tự nhiên và phối cảnh chân thực.',street:'Bối cảnh phố hiện đại, phối cảnh và chiều sâu tự nhiên.',sunset:'Ánh vàng hoàng hôn dịu, màu sắc điện ảnh nhưng vẫn chân thực.',room:'Không gian trong nhà ấm cúng, ánh sáng mềm và tự nhiên.',night:'Không gian ban đêm với điểm nhấn đèn màu nhẹ, không làm sai màu da.',custom:'Dùng ảnh bạn tải lên làm ảnh tham chiếu cho bối cảnh.'};
 const sceneUpload=document.getElementById('sceneUpload'),sceneHint=document.getElementById('sceneHint'),sceneImage=document.getElementById('sceneImage'),scenePreview=document.getElementById('scenePreview');
-function updateScene(){const v=document.querySelector('input[name="scene"]:checked').value;sceneUpload.hidden=v!=='custom';sceneHint.textContent='Äang chá»n: '+sceneLabels[v]+' Â· '+sceneHintText[v];}
+function updateScene(){const v=document.querySelector('input[name="scene"]:checked').value;sceneUpload.hidden=v!=='custom';sceneHint.textContent='Đang chọn: '+sceneLabels[v]+' · '+sceneHintText[v];}
 document.querySelectorAll('input[name="scene"]').forEach(el=>el.addEventListener('change',updateScene));
 sceneImage.addEventListener('change',()=>{const f=sceneImage.files[0];if(!f){scenePreview.style.display='none';return;}scenePreview.src=URL.createObjectURL(f);scenePreview.style.display='block';});
-document.getElementById('prepare').addEventListener('click',()=>{const missing=specs.filter(([id])=>!document.getElementById(id).files.length).map(x=>({person:'áº£nh nhÃ¢n váº­t',dance:'video nháº£y máº«u',outfit:'áº£nh trang phá»¥c'}[x[0]]));const s=document.getElementById('status');if(missing.length){s.textContent='CÃ²n thiáº¿u: '+missing.join(', ')+'.';return;}const scene=document.querySelector('input[name="scene"]:checked').value;if(scene==='custom'&&!sceneImage.files.length){s.textContent='M ÄÃ£ chá»n áº¢nh bá»i cáº£nh riÃªng. HÃ£y táº£i lÃªn má»t áº£nh bá»i cáº£nh.';return;}const video=document.getElementById('dance').files[0];if(video.size>200*1048576){s.textContent='Video lá»n hÆ¡n 200 MB. HÃ£y cáº¯t ngáº¯n hoáº·c nÃ©n video.';return;}s.textContent='ÄÃ£ nháº­n Äá»§ 3 tá»p. Cáº¥u hÃ¬nh '+document.getElementById('duration').value+' giÃ¢y Â· '+document.getElementById('quality').value+' Â· Bá»i cáº£nh: '+sceneLabels[scene]+'. ChÆ°a gá»­i tá»p Äi ÄÃ¢u cáº£.';document.getElementById('result').textContent='â ÄÃ£ kiá»m tra dá»¯ liá»u. Chá» káº¿t ná»i mÃ¡y chá»§ AI Äá» táº¡o MP4.';});
+document.getElementById('prepare').addEventListener('click',()=>{const missing=specs.filter(([id])=>!document.getElementById(id).files.length).map(x=>({person:'ảnh nhân vật',dance:'video nhảy mẫu',outfit:'ảnh trang phục'}[x[0]]));const s=document.getElementById('status');if(missing.length){s.textContent='Còn thiếu: '+missing.join(', ')+'.';return;}const scene=document.querySelector('input[name="scene"]:checked').value;if(scene==='custom'&&!sceneImage.files.length){s.textContent='M đã chọn Ảnh bối cảnh riêng. Hãy tải lên một ảnh bối cảnh.';return;}const video=document.getElementById('dance').files[0];if(video.size>200*1048576){s.textContent='Video lớn hơn 200 MB. Hãy cắt ngắn hoặc nén video.';return;}s.textContent='Đã nhận đủ 3 tệp. Cấu hình '+document.getElementById('duration').value+' giây · '+document.getElementById('quality').value+' · Bối cảnh: '+sceneLabels[scene]+'. Chưa gửi tệp đi đâu cả.';document.getElementById('result').textContent='✓ Đã kiểm tra dữ liệu. Chờ kết nối máy chủ AI để tạo MP4.';});
 const log=document.getElementById('chatlog'),msg=document.getElementById('message');
 try {
  const savedChat=JSON.parse(localStorage.getItem('ads_chat_v1')||'[]');
@@ -107,8 +107,8 @@ const providerSelect=document.getElementById('aiProvider');
 const providerHint=document.getElementById('providerHint');
 providerSelect.addEventListener('change',()=>{
   providerHint.textContent=providerSelect.value==='openai'
-    ?'Äang chá»n GPT Â· dÃ¹ng API key OpenAI ÄÃ£ lÆ°u trÃªn Netlify.'
-    :'Äang chá»n Gemini Â· dÃ¹ng API key Google ÄÃ£ lÆ°u trÃªn Netlify.';
+    ?'Đang chọn GPT · dùng API key OpenAI đã lưu trên Netlify.'
+    :'Đang chọn Gemini · dùng API key Google đã lưu trên Netlify.';
 });
 async function sendMessage(t){
   t=(t||msg.value).trim();
@@ -117,10 +117,10 @@ async function sendMessage(t){
   msg.value='';
   const sendBtn=document.getElementById('send');
   sendBtn.disabled=true;
-  sendBtn.textContent='â¦';
+  sendBtn.textContent='…';
   const waiting=document.createElement('div');
   waiting.className='bubble bot';
-  waiting.textContent='Äang káº¿t ná»i '+(providerSelect.value==='openai'?'GPT':'Gemini')+'â¦';
+  waiting.textContent='Đang kết nối '+(providerSelect.value==='openai'?'GPT':'Gemini')+'…';
   log.appendChild(waiting);log.scrollTop=log.scrollHeight;
   try{
     const history=[...log.children]
@@ -135,32 +135,32 @@ async function sendMessage(t){
     let data={};
     try{data=await response.json();}catch(_){}
     if(!response.ok){
-      const err=new Error(data.error||'KhÃ´ng thá» káº¿t ná»i dá»ch vá»¥ AI.');
+      const err=new Error(data.error||'Không thể kết nối dịch vụ AI.');
       err.status=response.status;throw err;
     }
-    waiting.textContent=data.reply||'AI chÆ°a tráº£ vá» ná»i dung. M thá»­ gá»­i láº¡i nhÃ©.';
+    waiting.textContent=data.reply||'AI chưa trả về nội dung. M thử gửi lại nhé.';
     persistChat();
   }catch(err){
-    let message='Káº¿t ná»i AI chÆ°a thÃ nh cÃ´ng. ';
-    if(err.name==='TypeError') message+='KhÃ´ng tÃ¬m tháº¥y mÃ¡y chá»§ AI. CÃ³ thá» phiÃªn báº£n má»i chÆ°a ÄÆ°á»£c triá»n khai kÃ¨m Netlify Function.';
-    else if(err.status===401||err.status===403) message+='API key chÆ°a há»£p lá» hoáº·c chÆ°a ÄÆ°á»£c cáº¥p quyá»n. Kiá»m tra láº¡i khÃ³a trong Netlify.';
-    else if(err.status===429) message+='API Äang háº¿t háº¡n má»©c hoáº·c gá»­i quÃ¡ nhanh. Kiá»m tra Usage/Billing cá»§a nhÃ  cung cáº¥p.';
-    else if(err.status===503) message+='MÃ¡y chá»§ chÆ°a nháº­n ÄÆ°á»£c API key. HÃ£y kiá»m tra biáº¿n OPENAI_API_KEY / GEMINI_API_KEY cÃ³ scope Functions vÃ  triá»n khai láº¡i website.';
-    else message+=err.message||'Vui lÃ²ng thá»­ láº¡i sau.';
+    let message='Kết nối AI chưa thành công. ';
+    if(err.name==='TypeError') message+='Không tìm thấy máy chủ AI. Có thể phiên bản mới chưa được triển khai kèm Netlify Function.';
+    else if(err.status===401||err.status===403) message+='API key chưa hợp lệ hoặc chưa được cấp quyền. Kiểm tra lại khóa trong Netlify.';
+    else if(err.status===429) message+='API đang hết hạn mức hoặc gửi quá nhanh. Kiểm tra Usage/Billing của nhà cung cấp.';
+    else if(err.status===503) message+='Máy chủ chưa nhận được API key. Hãy kiểm tra biến OPENAI_API_KEY / GEMINI_API_KEY có scope Functions và triển khai lại website.';
+    else message+=err.message||'Vui lòng thử lại sau.';
     waiting.textContent=message;
     persistChat();
   }finally{
-    sendBtn.disabled=false;sendBtn.textContent='â¤';
+    sendBtn.disabled=false;sendBtn.textContent='➤';
     log.scrollTop=log.scrollHeight;
   }
 }
 document.getElementById('send').addEventListener('click',()=>sendMessage());msg.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMessage();}});
 document.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>sendMessage(b.dataset.q)));
-document.getElementById('copyReport').addEventListener('click',async()=>{const content=[...log.children].map(x=>(x.classList.contains('user')?'TÃ´i: ':'Trá»£ lÃ½: ')+x.textContent).join('\n\n');try{await navigator.clipboard.writeText(content);alert('ÄÃ£ sao chÃ©p ná»i dung trao Äá»i.');}catch(e){msg.value=content;msg.focus();alert('KhÃ´ng thá» tá»± sao chÃ©p trÃªn trÃ¬nh duyá»t nÃ y. Ná»i dung ÄÃ£ ÄÆ°a vÃ o Ã´ chat Äá» m chá»n vÃ  sao chÃ©p.');}});
+document.getElementById('copyReport').addEventListener('click',async()=>{const content=[...log.children].map(x=>(x.classList.contains('user')?'Tôi: ':'Trợ lý: ')+x.textContent).join('\n\n');try{await navigator.clipboard.writeText(content);alert('Đã sao chép nội dung trao đổi.');}catch(e){msg.value=content;msg.focus();alert('Không thể tự sao chép trên trình duyệt này. Nội dung đã đưa vào ô chat để m chọn và sao chép.');}});
 </script>
 <script>
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=20261201-utf8").catch(()=>{}));
 }
 </script>
 </body></html>
