@@ -1,0 +1,12 @@
+
+{
+  "name": "AI Dance Studio",
+  "short_name": "AI Dance",
+  "description": "Tạo video nhảy AI và quản lý ý tưởng, lỗi trong ứng dụng.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0d1120",
+  "theme_color": "#101426",
+  "icons": []
+}
