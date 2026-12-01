@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101426">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AI Dance Studio">
+<link rel="manifest" href="manifest.webmanifest">
+<title>AI Dance Studio</title>
+<style>
+:root{--bg:#0d1120;--panel:#171d31;--panel2:#11182a;--line:#2a3450;--txt:#f4f6ff;--muted:#9da8c5;--a:#a99bff;--b:#55dfc0;--danger:#ff9eae}
+*{box-sizing:border-box}html{min-height:100%;background:var(--bg)}body{margin:0;background:radial-gradient(circle at 90% -5%,#30285d 0,transparent 34%),var(--bg);color:var(--txt);font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.app{max-width:760px;margin:auto;padding:env(safe-area-inset-top) 14px 24px}
+header{position:sticky;top:0;z-index:5;margin:0 -14px;padding:12px 16px;background:#0d1120eF;backdrop-filter:blur(16px);border-bottom:1px solid #29314a;display:flex;align-items:center;justify-content:space-between}
+.brand{font-weight:900;letter-spacing:.3px;font-size:18px}.brand span{color:var(--b)}.statuspill{font-size:11px;border:1px solid #315e58;color:#9af0d8;border-radius:30px;padding:5px 9px}
+.hero{padding:20px 2px 14px}.eyebrow{color:var(--b);font-size:11px;font-weight:800;letter-spacing:1.2px}.hero h1{font-size:30px;line-height:1.12;margin:7px 0 9px}.hero p{margin:0;color:var(--muted);font-size:13px}
+.tabs{display:flex;gap:8px;margin:12px 0 16px}.tab{flex:1;border:1px solid var(--line);background:#151b2e;color:#bdc6df;padding:11px;border-radius:13px;font-weight:750}.tab.active{background:linear-gradient(110deg,#a99bff,#55dfc0);color:#101426;border:0}
+.panel{background:linear-gradient(180deg,#192039,#141a2c);border:1px solid var(--line);border-radius:19px;padding:15px;margin-bottom:13px;box-shadow:0 12px 32px #0002}.panel h2{font-size:17px;margin:0 0 4px}.sub{color:var(--muted);font-size:12px;margin:0 0 13px}
+.uploads{display:grid;grid-template-columns:1fr;gap:9px}.upload{position:relative;min-height:92px;border:1px dashed #596584;border-radius:15px;background:#10172a;display:flex;align-items:center;gap:12px;padding:11px;text-align:left;overflow:hidden}.upload input{position:absolute;inset:0;width:100%;height:100%;opacity:0;z-index:2}.upload .symbol{width:48px;height:48px;flex:0 0 48px;border-radius:13px;background:#252546;display:grid;place-items:center;font-size:23px}.upload strong{display:block;font-size:13px}.upload small{display:block;color:var(--muted);font-size:11px}.file{font-size:11px;color:#9af0d8;overflow-wrap:anywhere}.thumb{width:54px;height:64px;object-fit:cover;border-radius:9px;display:none;margin-left:auto}
+.field{margin-top:15px}.field label{display:block;font-size:13px;font-weight:750;margin-bottom:7px}.selectrow{display:grid;grid-template-columns:1fr 1fr;gap:9px}select{width:100%;background:#0d1425;color:var(--txt);border:1px solid var(--line);border-radius:11px;padding:12px}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:8px}.scene-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.scene-option{position:relative;display:block;border:1px solid var(--line);border-radius:13px;background:#10172a;padding:11px 10px;min-height:86px;cursor:pointer}.scene-option:has(input:checked){border-color:var(--b);background:linear-gradient(145deg,#20364a,#17243a);box-shadow:inset 0 0 0 1px #55dfc055}.scene-option input{accent-color:#55dfc0;margin-right:5px}.scene-option strong{display:block;font-size:12px;margin-top:5px}.scene-option small{display:block;color:var(--muted);font-size:10px;line-height:1.35;margin-top:2px}.scene-emoji{font-size:20px}.scene-upload{display:flex;align-items:center;gap:10px;border:1px dashed #596584;background:#10172a;border-radius:12px;padding:10px;margin-top:10px}.scene-upload input{max-width:100%;font-size:11px;color:var(--muted)}.scene-preview{width:48px;height:54px;object-fit:cover;border-radius:8px;display:none}.scene-hint{font-size:11px;color:var(--muted);margin-top:8px}.check{font-size:11px;color:#dce3ff;background:#10172a;border:1px solid var(--line);padding:9px;border-radius:10px}.check input{accent-color:#a99bff}
+.primary{width:100%;border:0;border-radius:13px;padding:14px 16px;margin-top:17px;font-weight:850;color:#0d1120;background:linear-gradient(100deg,#b1a4ff,#61e5c7);box-shadow:0 7px 20px #6f65c533}
+.note{background:#211f38;border:1px solid #49416f;color:#d1cbff;border-radius:12px;padding:11px;font-size:11px;margin-top:12px}
+.result{min-height:115px;border:1px dashed #4b5878;background:#0f1628;border-radius:14px;display:grid;place-items:center;text-align:center;padding:16px;color:var(--muted);font-size:13px}
+.progress{height:6px;background:#28324b;border-radius:9px;margin-top:12px;overflow:hidden;display:none}.progress i{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--a),var(--b))}
+#chatView{display:none}.chatintro{display:flex;align-items:center;gap:11px}.boticon{width:45px;height:45px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(135deg,#8f7cff,#45d8ba);font-size:22px;color:#101426}
+.chatlog{display:flex;flex-direction:column;gap:10px;min-height:190px;max-height:48vh;overflow:auto;padding:12px 2px}.bubble{max-width:88%;padding:11px 13px;border-radius:15px;font-size:13px;white-space:pre-wrap}.bot{align-self:flex-start;background:#252d48;border:1px solid #35405f}.user{align-self:flex-end;background:#3c3766;border:1px solid #655c9c}
+.chatinput{display:flex;gap:8px;align-items:flex-end}.chatinput textarea{resize:vertical;min-height:46px;max-height:110px;flex:1;background:#0d1425;color:var(--txt);border:1px solid var(--line);border-radius:13px;padding:11px}.send{width:48px;height:46px;border:0;border-radius:13px;background:var(--b);color:#101426;font-weight:900}
+.quick{display:flex;gap:7px;overflow:auto;padding:3px 0 10px}.quick button{white-space:nowrap;background:#11182b;border:1px solid var(--line);color:#dbe2fa;border-radius:30px;padding:8px 11px;font-size:11px}
+.bottomnav{position:fixed;z-index:10;bottom:0;left:0;right:0;padding:8px 14px calc(8px + env(safe-area-inset-bottom));background:#101629f2;backdrop-filter:blur(18px);border-top:1px solid #2b3550;display:flex;justify-content:center}.bottominner{display:flex;max-width:760px;width:100%;gap:10px}.navbtn{flex:1;background:transparent;border:0;color:#9da8c5;padding:7px 5px;border-radius:12px;font-size:11px}.navbtn b{display:block;font-size:19px}.navbtn.active{color:var(--b);background:#1b2940}
+.hidden{display:none!important}.smallmuted{color:var(--muted);font-size:11px}.foot{text-align:center;color:#73809e;font-size:10px;padding:12px}
+@media(min-width:600px){.app{padding-left:22px;padding-right:22px}.uploads{grid-template-columns:repeat(3,1fr)}.upload{min-height:160px;flex-direction:column;align-items:flex-start;justify-content:flex-start}.upload .symbol{width:44px;height:44px}.thumb{width:100%;height:70px;margin:4px 0 0}.hero h1{font-size:38px}.bottomnav{display:none}body{padding-bottom:20px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand">â¦ AI <span>DANCE</span> STUDIO</div><div class="statuspill">WEB Â· MOBILE FIRST</div></header>
+<main>
+<section class="hero"><div class="eyebrow">CREATE Â· MOVE Â· STYLE</div><h1>Biáº¿n video máº«u thÃ nh<br><span style="color:var(--a)">Äiá»u nháº£y cá»§a riÃªng báº¡n.</span></h1><p>DÃ¹ng ngay trÃªn Äiá»n thoáº¡i. Chá»n áº£nh nhÃ¢n váº­t, video nháº£y vÃ  trang phá»¥c má»i.</p></section>
+<div class="tabs"><button class="tab active" data-view="create">â¦ Táº¡o video</button><button class="tab" data-view="chat">â§ Chat trá»£ lÃ½ AI</button></div>
+<section id="createView">
+<div class="panel"><h2>1. NguyÃªn liá»u Äáº§u vÃ o</h2><p class="sub">Chá»n tá»p tá»« thÆ° viá»n áº¢nh hoáº·c Tá»p trÃªn Äiá»n thoáº¡i.</p>
+<div class="uploads">
+<label class="upload"><input id="person" type="file" accept="image/*"><span class="symbol">ð¤</span><span><strong>áº¢nh nhÃ¢n váº­t</strong><small>áº¢nh toÃ n thÃ¢n, rÃµ máº·t</small><span class="file" id="personName">ChÆ°a chá»n tá»p</span></span><img class="thumb" id="personPrev"></label>
+<label class="upload"><input id="dance" type="file" accept="video/*"><span class="symbol">ð¬</span><span><strong>Video nháº£y máº«u</strong><small>MP4 / MOV, má»t ngÆ°á»i</small><span class="file" id="danceName">ChÆ°a chá»n tá»p</span></span><video class="thumb" id="dancePrev" muted playsinline></video></label>
+<label class="upload"><input id="outfit" type="file" accept="image/*"><span class="symbol">ð</span><span><strong>Trang phá»¥c má»i</strong><small>áº¢nh quáº§n Ã¡o rÃµ rÃ ng</small><span class="file" id="outfitName">ChÆ°a chá»n tá»p</span><img class="thumb" id="outfitPrev"></label>
+</div>
+<div class="field"><label>2. Bá»i cáº£nh video</label><p class="sub">Chá»n khÃ´ng gian vÃ  Ã¡nh sÃ¡ng cho video má»i. Máº·c Äá»nh giá»¯ nguyÃªn bá»i cáº£nh cá»§a video máº«u.</p>
+<div class="scene-grid" id="sceneGrid">
+<label class="scene-option"><input type="radio" name="scene" value="original" checked><span class="scene-emoji">ð¬</span><strong>Bá»i cáº£nh gá»c</strong><small>Giá»¯ khung cáº£nh vÃ  bá» cá»¥c nhÆ° video máº«u</small></label>
+<label class="scene-option"><input type="radio" name="scene" value="soft-sun"><span class="scene-emoji">âï¸</span><strong>Ãnh náº¯ng nháº¹</strong><small>Náº¯ng tá»± nhiÃªn dá»u, tÃ´ng mÃ u áº¥m</small></label>
+<label class="scene-option"><input type="radio" name="scene" value="studio"><span class="scene-emoji">ð¡</span><strong>Studio hiá»n Äáº¡i</strong><small>PhÃ´ng ná»n gá»n, Ã¡nh sÃ¡ng Äá»u vÃ  Äáº¹p</small></label>
+<label class="scene-option"><input type="radio" name="scene" value="park"><span class="scene-emoji">ð¿</span><strong>CÃ´ng viÃªn xanh</strong><small>CÃ¢y xanh, Ã¡nh sÃ¡ng ngoÃ i trá»i tá»± nhiÃªn</small></label>
+<label class="scene-option"><input type="radio" name="scene" value="street"><span class="scene-emoji">ðï¸</span><strong>Phá» hiá»n Äáº¡i</strong><small>ÄÆ°á»ng phá», kiáº¿n trÃºc ÄÃ´ thá» chÃ¢n thá»±c</small></label>
+<label class="scene-option"><input type="radio" name="scene" value="sunset"><span class="scene-emoji">ð</span><strong>HoÃ ng hÃ´n</strong><small>Ãnh vÃ ng cuá»i ngÃ y, phong cÃ¡ch Äiá»n áº£nh</small></label>
+<label class="scene-option"><input type="radio" name="scene" value="room"><span class="scene-emoji">ðï¸</span><strong>PhÃ²ng áº¥m cÃºng</strong><small>KhÃ´ng gian Äá»i thÆ°á»ng, Ã¡nh sÃ¡ng má»m</small></label>
+<label class="scene-option"><input type="radio" name="scene" value="night"><span class="scene-emoji">ð</span><strong>ÄÃ¨n ÄÃªm TikTok</strong><small>Ãnh ÄÃ¨n mÃ u nháº¹, khÃ´ng quÃ¡ rá»±c</small></label>
+<label class="scene-option"><input type="radio" name="scene" value="custom"><span class="scene-emoji">ð¼ï¸</span><strong>áº¢nh bá»i cáº£nh riÃªng</strong><small>Táº£i áº£nh ná»n Äá» lÃ m tham chiáº¿u</small></label>
+</div>
+<div class="scene-upload" id="sceneUpload" hidden><div style="flex:1;min-width:0"><strong style="display:block;font-size:12px">áº¢nh bá»i cáº£nh tham chiáº¿u</strong><small class="smallmuted">Chá»n áº£nh phong cáº£nh hoáº·c khÃ´ng gian, khÃ´ng cáº§n cÃ³ ngÆ°á»i</small><input id="sceneImage" type="file" accept="image/*"></div><img class="scene-preview" id="scenePreview" alt="Xem trÆ°á»c bá»i cáº£nh"></div>
+<p class="scene-hint" id="sceneHint">Äang chá»n: Bá»i cáº£nh gá»c Â· Æ°u tiÃªn giá»¯ nguyÃªn ná»n tá»« video máº«u.</p></div>
+<div class="field"><label>3. Thiáº¿t láº­p video</label><div class="selectrow"><select id="duration"><option value="5">5 giÃ¢y</option><option value="8" selected>8 giÃ¢y</option><option value="10">10 giÃ¢y</option><option value="15">15 giÃ¢y</option></select><select id="quality"><option>480p</option><option selected>720p</option><option>1080p</option></select></div></div>
+<div class="field"><label>4. TÃ¹y chá»n</label><div class="checks"><label class="check"><input type="checkbox" checked> Giá»¯ khuÃ´n máº·t</label><label class="check"><input type="checkbox" checked> BÃ¡m Äiá»u nháº£y</label><label class="check"><input type="checkbox"> Giá»¯ ná»n máº«u</label><label class="check"><input type="checkbox" checked> Khung dá»c 9:16</label></div></div>
+<button class="primary" id="prepare">â¦ Kiá»m tra dá»¯ liá»u</button>
+<div class="note">Táº£i tá»p vÃ  xem trÆ°á»c ÄÆ°á»£c. Chat GPT/Gemini ÄÆ°á»£c káº¿t ná»i qua mÃ¡y chá»§ báº£o máº­t. TÃ­nh nÄng sinh video tá»« áº£nh + video váº«n cáº§n má»t dá»ch vá»¥ sinh video chuyÃªn dá»¥ng; chat AI khÃ´ng tá»± táº¡o MP4.</div>
+</div>
+<div class="panel"><h2>Káº¿t quáº£ video</h2><p class="sub">Video MP4 sáº½ hiá»n thá» á» ÄÃ¢y sau khi káº¿t ná»i mÃ¡y chá»§ AI.</p><div class="result" id="result">ðï¸<br>ChÆ°a cÃ³ video káº¿t quáº£</div><div class="progress" id="progress"><i id="fill"></i></div><p class="smallmuted" id="status">Sáºµn sÃ ng nháº­n tá»p.</p></div>
+</section>
+<section id="chatView">
+<div class="panel"><div class="chatintro"><div class="boticon">â§</div><div><h2>Trá»£ lÃ½ AI Dance</h2><div class="smallmuted">Ghi nháº­n lá»i Â· Äá» xuáº¥t tÃ­nh nÄng Â· há» trá»£ sá»­ dá»¥ng</div></div></div>
+<div class="note">Trá»£ lÃ½ AI ÄÃ£ ÄÆ°á»£c thiáº¿t káº¿ Äá» káº¿t ná»i GPT hoáº·c Gemini qua mÃ¡y chá»§ báº£o máº­t. API key chá» ÄÆ°á»£c Äá»c á» Netlify Functions, khÃ´ng gá»­i xuá»ng trÃ¬nh duyá»t. KhÃ´ng nháº­p máº­t kháº©u hoáº·c thÃ´ng tin riÃªng tÆ°.</div>
+<div class="field"><label for="aiProvider">Chá»n trá»£ lÃ½ AI</label><select id="aiProvider"><option value="openai">GPT (OpenAI)</option><option value="gemini">Gemini (Google)</option></select><p class="smallmuted" id="providerHint">Äang chá»n GPT Â· dÃ¹ng API key OpenAI ÄÃ£ lÆ°u trÃªn Netlify.</p></div>
+<div class="quick"><button data-q="TÃ´i gáº·p lá»i khi táº£i video máº«u. HÃ£y giÃºp tÃ´i kiá»m tra.">ð BÃ¡o lá»i táº£i video</button><button data-q="TÃ´i muá»n Äá» xuáº¥t má»t tÃ­nh nÄng má»i cho á»©ng dá»¥ng.">ð¡ Äá» xuáº¥t tÃ­nh nÄng</button><button data-q="HÃ£y hÆ°á»ng dáº«n tÃ´i chuáº©n bá» áº£nh vÃ  video Äá» cÃ³ káº¿t quáº£ tá»t.">ð HÆ°á»ng dáº«n sá»­ dá»¥ng</button></div>
+<div class="chatlog" id="chatlog"><div class="bubble bot">ChÃ o m! T lÃ  trá»£ lÃ½ cá»§a AI Dance Studio (báº£n thá»­ nghiá»m). M cÃ³ thá» ghi láº¡i lá»i Äang gáº·p hoáº·c mÃ´ táº£ tÃ­nh nÄng muá»n bá» sung. Khi káº¿t ná»i AI backend, trá»£ lÃ½ sáº½ phÃ¢n tÃ­ch vÃ  há» trá»£ xá»­ lÃ½ trá»±c tiáº¿p hÆ¡n.</div></div>
+<div class="chatinput"><textarea id="message" rows="1" placeholder="MÃ´ táº£ lá»i hoáº·c tÃ­nh nÄng muá»n thÃªm..."></textarea><button class="send" id="send">â¤</button></div>
+<div class="field"><button class="primary" id="copyReport" style="margin-top:0;background:linear-gradient(100deg,#b1a4ff,#61e5c7)">Sao chÃ©p ná»i dung trao Äá»i Äá» gá»­i há» trá»£</button></div>
+</div>
+</section>
+<div class="foot">AI DANCE STUDIO Â· GPT + GEMINI Â· 0.5 Â· Chá» dÃ¹ng hÃ¬nh áº£nh/video báº¡n cÃ³ quyá»n sá»­ dá»¥ng.</div>
+</main></div>
+<nav class="bottomnav"><div class="bottominner"><button class="navbtn active" data-view="create"><b>â¦</b>Táº¡o video</button><button class="navbtn" data-view="chat"><b>â§</b>Trá»£ lÃ½ AI</button></div></nav>
+<script>
+const views={create:document.getElementById('createView'),chat:document.getElementById('chatView')};
+function showView(v){Object.entries(views).forEach(([k,e])=>e.style.display=k===v?'block':'none');document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===v));window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+const specs=[['person','personName','personPrev','image'],['dance','danceName','dancePrev','video'],['outfit','outfitName','outfitPrev','image']];
+specs.forEach(([id,nid,pid,type])=>document.getElementById(id).addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;document.getElementById(nid).textContent=f.name+' Â· '+(f.size/1048576).toFixed(1)+' MB';const p=document.getElementById(pid);p.src=URL.createObjectURL(f);p.style.display='block';}));
+const sceneLabels={original:'Bá»i cáº£nh gá»c', 'soft-sun':'Ãnh náº¯ng nháº¹',studio:'Studio hiá»n Äáº¡i',park:'CÃ´ng viÃªn xanh',street:'Phá» hiá»n Äáº¡i',sunset:'HoÃ ng hÃ´n',room:'PhÃ²ng áº¥m cÃºng',night:'ÄÃ¨n ÄÃªm TikTok',custom:'áº¢nh bá»i cáº£nh riÃªng'};
+const sceneHintText={original:'Æ¯u tiÃªn giá»¯ nguyÃªn ná»n tá»« video máº«u.', 'soft-sun':'Ãnh sÃ¡ng ban ngÃ y dá»u, bÃ³ng Äá» tá»± nhiÃªn vÃ  tÃ´ng mÃ u áº¥m.',studio:'PhÃ´ng ná»n sáº¡ch, Ã¡nh sÃ¡ng studio cÃ¢n báº±ng, khÃ´ng lÃ m máº¥t chi tiáº¿t nhÃ¢n váº­t.',park:'KhÃ´ng gian cÃ¢y xanh ngoÃ i trá»i, Ã¡nh sÃ¡ng tá»± nhiÃªn vÃ  phá»i cáº£nh chÃ¢n thá»±c.',street:'Bá»i cáº£nh phá» hiá»n Äáº¡i, phá»i cáº£nh vÃ  chiá»u sÃ¢u tá»± nhiÃªn.',sunset:'Ãnh vÃ ng hoÃ ng hÃ´n dá»u, mÃ u sáº¯c Äiá»n áº£nh nhÆ°ng váº«n chÃ¢n thá»±c.',room:'KhÃ´ng gian trong nhÃ  áº¥m cÃºng, Ã¡nh sÃ¡ng má»m vÃ  tá»± nhiÃªn.',night:'KhÃ´ng gian ban ÄÃªm vá»i Äiá»m nháº¥n ÄÃ¨n mÃ u nháº¹, khÃ´ng lÃ m sai mÃ u da.',custom:'DÃ¹ng áº£nh báº¡n táº£i lÃªn lÃ m áº£nh tham chiáº¿u cho bá»i cáº£nh.'};
+const sceneUpload=document.getElementById('sceneUpload'),sceneHint=document.getElementById('sceneHint'),sceneImage=document.getElementById('sceneImage'),scenePreview=document.getElementById('scenePreview');
+function updateScene(){const v=document.querySelector('input[name="scene"]:checked').value;sceneUpload.hidden=v!=='custom';sceneHint.textContent='Äang chá»n: '+sceneLabels[v]+' Â· '+sceneHintText[v];}
+document.querySelectorAll('input[name="scene"]').forEach(el=>el.addEventListener('change',updateScene));
+sceneImage.addEventListener('change',()=>{const f=sceneImage.files[0];if(!f){scenePreview.style.display='none';return;}scenePreview.src=URL.createObjectURL(f);scenePreview.style.display='block';});
+document.getElementById('prepare').addEventListener('click',()=>{const missing=specs.filter(([id])=>!document.getElementById(id).files.length).map(x=>({person:'áº£nh nhÃ¢n váº­t',dance:'video nháº£y máº«u',outfit:'áº£nh trang phá»¥c'}[x[0]]));const s=document.getElementById('status');if(missing.length){s.textContent='CÃ²n thiáº¿u: '+missing.join(', ')+'.';return;}const scene=document.querySelector('input[name="scene"]:checked').value;if(scene==='custom'&&!sceneImage.files.length){s.textContent='M ÄÃ£ chá»n áº¢nh bá»i cáº£nh riÃªng. HÃ£y táº£i lÃªn má»t áº£nh bá»i cáº£nh.';return;}const video=document.getElementById('dance').files[0];if(video.size>200*1048576){s.textContent='Video lá»n hÆ¡n 200 MB. HÃ£y cáº¯t ngáº¯n hoáº·c nÃ©n video.';return;}s.textContent='ÄÃ£ nháº­n Äá»§ 3 tá»p. Cáº¥u hÃ¬nh '+document.getElementById('duration').value+' giÃ¢y Â· '+document.getElementById('quality').value+' Â· Bá»i cáº£nh: '+sceneLabels[scene]+'. ChÆ°a gá»­i tá»p Äi ÄÃ¢u cáº£.';document.getElementById('result').textContent='â ÄÃ£ kiá»m tra dá»¯ liá»u. Chá» káº¿t ná»i mÃ¡y chá»§ AI Äá» táº¡o MP4.';});
+const log=document.getElementById('chatlog'),msg=document.getElementById('message');
+try {
+ const savedChat=JSON.parse(localStorage.getItem('ads_chat_v1')||'[]');
+ savedChat.forEach(item=>{const d=document.createElement('div');d.className='bubble '+(item.who==='user'?'user':'bot');d.textContent=item.text;log.appendChild(d);});
+} catch(e) {}
+function persistChat(){try{localStorage.setItem('ads_chat_v1',JSON.stringify([...log.children].map(x=>({who:x.classList.contains('user')?'user':'bot',text:x.textContent})).slice(-80)));}catch(e){}}
+function addBubble(text,who){const d=document.createElement('div');d.className='bubble '+who;d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;persistChat();}
+
+const providerSelect=document.getElementById('aiProvider');
+const providerHint=document.getElementById('providerHint');
+providerSelect.addEventListener('change',()=>{
+  providerHint.textContent=providerSelect.value==='openai'
+    ?'Äang chá»n GPT Â· dÃ¹ng API key OpenAI ÄÃ£ lÆ°u trÃªn Netlify.'
+    :'Äang chá»n Gemini Â· dÃ¹ng API key Google ÄÃ£ lÆ°u trÃªn Netlify.';
+});
+async function sendMessage(t){
+  t=(t||msg.value).trim();
+  if(!t)return;
+  addBubble(t,'user');
+  msg.value='';
+  const sendBtn=document.getElementById('send');
+  sendBtn.disabled=true;
+  sendBtn.textContent='â¦';
+  const waiting=document.createElement('div');
+  waiting.className='bubble bot';
+  waiting.textContent='Äang káº¿t ná»i '+(providerSelect.value==='openai'?'GPT':'Gemini')+'â¦';
+  log.appendChild(waiting);log.scrollTop=log.scrollHeight;
+  try{
+    const history=[...log.children]
+      .filter(el=>el!==waiting && (el.classList.contains('user')||el.classList.contains('bot')))
+      .slice(-25)
+      .map(el=>({role:el.classList.contains('user')?'user':'assistant',content:el.textContent}));
+    const response=await fetch('/.netlify/functions/chat',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({provider:providerSelect.value,message:t,history})
+    });
+    let data={};
+    try{data=await response.json();}catch(_){}
+    if(!response.ok){
+      const err=new Error(data.error||'KhÃ´ng thá» káº¿t ná»i dá»ch vá»¥ AI.');
+      err.status=response.status;throw err;
+    }
+    waiting.textContent=data.reply||'AI chÆ°a tráº£ vá» ná»i dung. M thá»­ gá»­i láº¡i nhÃ©.';
+    persistChat();
+  }catch(err){
+    let message='Káº¿t ná»i AI chÆ°a thÃ nh cÃ´ng. ';
+    if(err.name==='TypeError') message+='KhÃ´ng tÃ¬m tháº¥y mÃ¡y chá»§ AI. CÃ³ thá» phiÃªn báº£n má»i chÆ°a ÄÆ°á»£c triá»n khai kÃ¨m Netlify Function.';
+    else if(err.status===401||err.status===403) message+='API key chÆ°a há»£p lá» hoáº·c chÆ°a ÄÆ°á»£c cáº¥p quyá»n. Kiá»m tra láº¡i khÃ³a trong Netlify.';
+    else if(err.status===429) message+='API Äang háº¿t háº¡n má»©c hoáº·c gá»­i quÃ¡ nhanh. Kiá»m tra Usage/Billing cá»§a nhÃ  cung cáº¥p.';
+    else if(err.status===503) message+='MÃ¡y chá»§ chÆ°a nháº­n ÄÆ°á»£c API key. HÃ£y kiá»m tra biáº¿n OPENAI_API_KEY / GEMINI_API_KEY cÃ³ scope Functions vÃ  triá»n khai láº¡i website.';
+    else message+=err.message||'Vui lÃ²ng thá»­ láº¡i sau.';
+    waiting.textContent=message;
+    persistChat();
+  }finally{
+    sendBtn.disabled=false;sendBtn.textContent='â¤';
+    log.scrollTop=log.scrollHeight;
+  }
+}
+document.getElementById('send').addEventListener('click',()=>sendMessage());msg.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMessage();}});
+document.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>sendMessage(b.dataset.q)));
+document.getElementById('copyReport').addEventListener('click',async()=>{const content=[...log.children].map(x=>(x.classList.contains('user')?'TÃ´i: ':'Trá»£ lÃ½: ')+x.textContent).join('\n\n');try{await navigator.clipboard.writeText(content);alert('ÄÃ£ sao chÃ©p ná»i dung trao Äá»i.');}catch(e){msg.value=content;msg.focus();alert('KhÃ´ng thá» tá»± sao chÃ©p trÃªn trÃ¬nh duyá»t nÃ y. Ná»i dung ÄÃ£ ÄÆ°a vÃ o Ã´ chat Äá» m chá»n vÃ  sao chÃ©p.');}});
+</script>
+<script>
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+}
+</script>
+</body></html>
