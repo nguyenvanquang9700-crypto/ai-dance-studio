@@ -1,0 +1,8 @@
+
+[build]
+  command = "echo 'Preparing AI Dance Studio with Netlify Functions'"
+  publish = "public"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
